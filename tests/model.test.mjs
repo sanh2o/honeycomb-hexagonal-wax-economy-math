@@ -1,0 +1,21 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { unitPolygonPerimeter, sharedWallWax, waxPenaltyPct } from '../web/js/model.js';
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const data = JSON.parse(fs.readFileSync(path.join(root, 'web/data/study.json'), 'utf8'));
+
+test('unit square perimeter = 4.0', () => assert.ok(Math.abs(unitPolygonPerimeter(4) - 4.0) < 1e-9));
+test('unit square shared wax = 2.0', () => assert.ok(Math.abs(sharedWallWax(4) - 2.0) < 1e-9));
+test('unit hexagon perimeter = ~3.7224', () => assert.ok(Math.abs(unitPolygonPerimeter(6) - 3.7224) < 0.002));
+test('unit triangle perimeter = ~4.5590', () => assert.ok(Math.abs(unitPolygonPerimeter(3) - 4.559) < 0.002));
+test('hexagon beats square by ~7.46%', () => assert.ok(waxPenaltyPct(4) > 7.0 && waxPenaltyPct(4) < 8.0));
+test('hexagon beats triangle by ~22.5%', () => assert.ok(waxPenaltyPct(3) > 21 && waxPenaltyPct(3) < 24));
+test('hexagon self penalty = 0%', () => assert.equal(waxPenaltyPct(6), 0));
+test('unshared circle uses nearly 2x wax', () => assert.ok(waxPenaltyPct(0) > 85));
+test('hexagon perimeter < square < triangle', () => assert.ok(unitPolygonPerimeter(6) < unitPolygonPerimeter(4) && unitPolygonPerimeter(4) < unitPolygonPerimeter(3)));
+test('unit circle perimeter = 2*sqrt(pi)', () => assert.ok(Math.abs(unitPolygonPerimeter(0) - 2 * Math.sqrt(Math.PI)) < 1e-9));
+test('triangle fill is 1.0', () => assert.equal(data.shapes[2].fill, 1.0));
+test('dataset has 4 shapes', () => assert.equal(data.shapes.length, 4));

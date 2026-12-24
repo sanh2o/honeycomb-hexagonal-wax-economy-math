@@ -1,0 +1,5 @@
+shape,full_perimeter,wax_per_cell,penalty_pct,area_fill
+"Regular Hexagon (n=6)",3.7224,1.8612,0.00,1
+"Square Grid (n=4)",4.0000,2.0000,7.46,1
+"Equilateral Triangle (n=3)",4.5590,2.2795,22.47,1
+"Packed Circles (unshared)",3.5449,3.5449,90.46,0.9069
